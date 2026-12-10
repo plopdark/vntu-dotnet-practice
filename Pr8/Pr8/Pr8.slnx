@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Pr8/Pr8.csproj" />
+  <Project Path="Shop.BLL/Shop.BLL.csproj" />
+  <Project Path="Shop.DAL/Shop.DAL.csproj" />
+  <Project Path="Shop.Tests/Shop.Tests.csproj" />
+</Solution>

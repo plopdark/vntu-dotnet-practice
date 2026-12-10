@@ -1,0 +1,20 @@
+using MediatR;
+using Shop.BLL.Common;
+using Shop.DAL.Data;
+
+namespace Shop.BLL.Features.Orders;
+
+public record RemoveOrderItemCommand(int OrderId, int LineId) : IRequest;
+
+public class RemoveOrderItemHandler(AppDbContext db, ICurrentUser user) : IRequestHandler<RemoveOrderItemCommand>
+{
+    public async Task Handle(RemoveOrderItemCommand request, CancellationToken ct)
+    {
+        var order = await OrderAccess.FindOrderAsync(db, user, request.OrderId, ct);
+        OrderAccess.EnsureItemsEditable(order);
+
+        var item = await OrderAccess.FindItemAsync(db, order.Id, request.LineId, ct);
+        db.OrderItems.Remove(item);
+        await db.SaveChangesAsync(ct);
+    }
+}
